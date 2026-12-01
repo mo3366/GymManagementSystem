@@ -1,0 +1,15 @@
+﻿using GymManagementSystem.Entities.Enums;
+
+namespace GymManagementSystem.Entities
+{
+    public class Trainer : GymUser
+    {
+        public DateTime HireDate { get; set; }
+        public Specialties Specialties { get; set; }
+
+        #region Navigation Properties
+        public ICollection<Session> TrainerSessions { get; set; } = new HashSet<Session>();
+
+        #endregion
+    }
+}
